@@ -1,0 +1,5 @@
+scope main {
+
+    norm n1: order(Id) & play(Ag, skHandler, skgroup)
+        -> obligation(Ag, n1, assemblySk(Id), `10 seconds`).
+}
