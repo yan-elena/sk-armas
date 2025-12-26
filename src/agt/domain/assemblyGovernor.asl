@@ -1,3 +1,6 @@
+toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforce capability
+bottleneckThreshold(5).
+
 !start.
 
 +!start : true
@@ -15,16 +18,46 @@
     <-  .print("received order: ", Id);
         addFact(order(Id)).
 
-// Logs for an update of the normative state
 
++sanction(Norm,unfulfilled,gov,report(Ag))
+   <-   .print("sanctioning.. report unfulfillment of ", Norm);
+        ?toSanctionCount(C1);
+        -+toSanctionCount(C1+1);
+        !!updateReport(Ag);
+        .print("sanctioning.. report unfulfillment of ", Norm, " done");
+        .
+
++!updateReport(Ag) : report(unfulfilled, Ag, X)
+   <-   .wait(3000);
+        -+report(unfulfilled, Ag, X+1);
+        ?toSanctionCount(C2);
+        -+toSanctionCount(C2-1);
+        .
+
++!updateReport(Ag)
+   <-   .wait(3000);
+        +report(unfulfilled, Ag, 1);
+        .
+
++toSanctionCount(C) : not bottleneck & bottleneckThreshold(T) & C>=T
+    <-  +bottleneck;
+        .print("BOTTLENECK!!!");
+        .
+
++toSanctionCount(C) : bottleneck & bottleneckThreshold(T) & C<T
+    <-  -bottleneck;
+        .print("bottleneck solved!!!");
+        .
+
+// Logs for an update of the normative state
 
 +obligation(Ag,Norm,What,Deadline)
    <- .print("obligation ",Ag,Norm,What,Deadline).
 
 +oblUnfulfilled(O) <- .print("Unfulfilled ",O).
 
-
-
++sanction(Norm,Status,Subject,Content)
+   <- .print("sanction ", sanction(Norm,Status,Subject,Content)).
 
 
 { include("$jacamo/templates/common-cartago.asl") }
