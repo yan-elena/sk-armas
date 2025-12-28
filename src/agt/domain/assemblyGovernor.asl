@@ -39,9 +39,10 @@ bottleneckThreshold(5).
         +report(unfulfilled, Ag, 1);
         .
 
-+toSanctionCount(C) : not bottleneck & bottleneckThreshold(T) & C>=T
++toSanctionCount(C) : not bottleneck & bottleneckThreshold(T) & C>=T & .my_name(Me)
     <-  +bottleneck;
         .print("BOTTLENECK!!!");
+        .send(rmHandler, tell, bottleneck(enforce, Me));
         .
 
 +toSanctionCount(C) : bottleneck & bottleneckThreshold(T) & C<T

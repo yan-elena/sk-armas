@@ -18,7 +18,7 @@
 
         .send(gov, tell, order(ID)); //todo: role gov
 
-        .wait(1000);
+        .wait(3000);
         !new_order(ID+1);
         .
 

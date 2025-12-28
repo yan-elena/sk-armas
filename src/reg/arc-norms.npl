@@ -1,0 +1,6 @@
+scope main {
+
+    norm n1: required(Cap, arc([ocr, acr], sdr)) & play(Ag, skHandler, skgroup)
+        -> obligation(Ag, n1, manage(Cap), `10 seconds`)
+        .
+}
