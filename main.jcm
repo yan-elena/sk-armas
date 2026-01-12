@@ -2,7 +2,7 @@ mas main {
 
     // Architecture Agent
     agent rmHandler : architecture/rmHandler.asl {
-        ag-class: adaptation.agent.ANormativeAgentSAI("src/reg/arc-norms.npl", "src/reg/arc-constitutive.sai")
+        ag-class: adaptation.agent.ANormativeAgentSAI("src/reg/rm-regulative.npl", "src/reg/rm-constitutive.sai")
         //focus: warc.arc
     }
 

@@ -1,0 +1,12 @@
+institution_id : inst_rma.
+
+status_functions:
+
+states: required(What, Where).
+
+
+constitutive_rules:
+
+1: state(bottleneck, enforce) count-as required(proc([detect, execute]), enforce)) while time_critical .
+
+2: state(bottleneck, arc([ocr], fcr)) count-as required(arc([ocr, acr], sdr)) while high_load .

@@ -9,7 +9,7 @@ bottleneckThreshold(5).
       focus(AId);
       debug(inspector_gui(on));
       .print("load norms...");
-      load("src/reg/sk-norms.npl");
+      load("src/reg/sk-regulative.npl");
       .print("add facts...");
       addFact(play(bob,skHandler,skgroup));
    .
