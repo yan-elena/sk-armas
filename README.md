@@ -1,16 +1,23 @@
 # Skateboard Case Study
 
-This project implements a simplified regulated Multi-Agent System (MAS) for managing a skateboard assembly line, moving toward the regulation adaptation for the process and architecture.
+This project implements a simplified regulated Multi-Agent System (MAS) for managing a skateboard assembly line, showing how agents can adapt the regulation process and architecture.
+
+The MAS is implemented using the [JaCaMo](https://jacamo-lang.github.io/) framework, integrating the Situated Artificial Institutions ([SAI](https://github.com/artificial-institutions/sai)) and Normative Programming Language extended with Sanctions ([NPL(s)](https://github.com/moise-lang/npl)) normative engines for the regulation management.
 
 ## Overview
 
-The system consists of:
-- **Domain Process:** Managed by `skHandler` agents, responsible for handling customer orders and interacting with the `WkArtifact` for workstation operations.
-- **Domain Regulation Management (`RMd`):** Centralized via the `orgAgent`, enforcing domain regulations represented in a NormBoard organizational artifact. The state of `RMd`, including entities and architecture, is stored in the observable `ArcArtifact`.
-- **Process and Architecture Regulation Management (`RMp`, `RMa`):** Handled by the `rmHandler` agent, which manages regulations internally.
+The MAS entities $ENT=\{\{pca,paa,gov,con\}, \{wsArt, regBoard\}\}$ are initially structured in an organization, where 
+- $pca$ is the product-centric agent playing the role of $skHandler$, 
+- $paa$ is the process-centric agent playing the role of $wkHandler$ using the artifact $wsArt$, 
+- $gov$ is the governor agent playing the role of $skGovernor$ using the artifact $regBoard$, and 
+- $con$ is the controller agent playing the role of $rmController$.
 
-Regulation adaptation of the regulation architecture is hardcoded through constitutive norms. After adaptation, domain agents (`skHandler`) hold the enforce capability to manage regulations.
+Entities $pca$, $paa$, $wsArt$ participate in the domain application process.
 
+The regulation management system $RMS = \{rm_d, rm_ap\}$ structured as:
+
+- $skGovernor$ and $regBoard$ participate in the domain regulation management $rm_d$ to manage domain regulations, 
+- $rmController$ participates in the process and architecture regulation management $rm_ap$ to manage the process and architecture of $rm_d.
 
 ## Regulation Representation
 
