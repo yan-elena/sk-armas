@@ -13,14 +13,18 @@
         !new_order(1);
         .
 
-+!new_order(ID)
++!new_order(ID) : ID<2
     <-  .print("new order: n. ", ID);
 
-        .send(gov, tell, order(ID)); //todo: role gov
+        ?play(Gov, skGovernor, skgroup);
+        .send(Gov, tell, order(ID));
 
         .wait(3000);
         !new_order(ID+1);
         .
+
++!new_order(ID)
+    <-  .print("stop").
 
 { include("$jacamo/templates/common-cartago.asl") }
 { include("$jacamo/templates/common-moise.asl") }
