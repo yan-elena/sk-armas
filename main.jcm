@@ -1,7 +1,7 @@
 mas main {
 
     // Architecture Regulation Management Agent
-    agent con : architecture/con.asl {
+    agent ca : architecture/ca.asl {
         ag-class: adaptation.agent.ANormativeAgentSAI("src/reg/rm-regulative.npl", "src/reg/rm-constitutive.sai")
     }
 
@@ -28,7 +28,7 @@ mas main {
             players: customer customer
                      pca skHandler
                      gov skGovernor
-                     con rmController
+                     ca rmController
         }
         scheme s1: assemblySkSch
     }
