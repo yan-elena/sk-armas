@@ -13,7 +13,9 @@ mas main {
 
     agent pca: domain/pca.asl
 
-    agent apa: domain/apa.asl
+    agent apa: domain/apa.asl {
+        focus: wsk.art
+    }
 
      workspace wsk {
          artifact art : WkArtifact()

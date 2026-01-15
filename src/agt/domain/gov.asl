@@ -28,6 +28,12 @@ bottleneckThreshold(5).
         .print("add fact", order(Id)).
 
 
++assembledSk(Id)
+    <-  .print("add fact", assembledSk(Id));
+        addFact(assembledSk(Id));
+        .
+
+
 +obligation(Ag,Norm,What,Deadline) : .my_name(Ag)
    <-   .print("I am obliged to ",What).
 

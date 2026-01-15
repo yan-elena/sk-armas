@@ -7,10 +7,16 @@
 
 /* Plans */
 
-+!assemblySk(Id)
++!assembledSk(Id)
     <-  .print("assemblySk id: ", Id);
         ?play(Ag, wkHandler, skgroup);
-        .send(Ag, achieve, assemblySk);
+        .send(Ag, achieve, assemblySk(Id));
+        .
+
++assembledSk(Id)
+    <-  .print("assembledSk id: ", Id);
+        ?play(Ag, skGovernor, skgroup);
+        .send(Ag, tell, assembledSk(Id));
         .
 
 
