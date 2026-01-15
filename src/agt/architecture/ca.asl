@@ -1,10 +1,3 @@
-!start.
-
-+!start
-   <-   .print("started");
-   .
-
-
 
 
 // Logs for an update of the normative state

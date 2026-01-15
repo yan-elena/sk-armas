@@ -8,15 +8,12 @@ mas main {
     // Domain Regulation Management Agent
     agent gov: domain/gov.asl
 
-
     // Domain Application Agents
     agent customer: domain/customer.asl
 
     agent pca: domain/pca.asl
 
-    agent apa: domain/apa.asl {
-        focus:  wsk.art
-    }
+    agent apa: domain/apa.asl
 
      workspace wsk {
          artifact art : WkArtifact()
@@ -27,9 +24,11 @@ mas main {
             responsible-for: s1
             players: customer customer
                      pca skHandler
+                     apa wkHandler
                      gov skGovernor
                      ca rmController
         }
         scheme s1: assemblySkSch
     }
+
 }

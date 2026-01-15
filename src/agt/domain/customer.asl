@@ -7,11 +7,15 @@
 !start.
 
 /* Plans */
-+!start
++!start : focusing(_,skorg,_,_,_,_)
     <-  .wait(2000);
         .print("started producing orders.");
         !new_order(1);
         .
+
++!start
+   <-   .wait(1000);
+        !start.
 
 +!new_order(ID) : ID<2
     <-  .print("new order: n. ", ID);

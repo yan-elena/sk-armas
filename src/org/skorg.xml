@@ -24,6 +24,7 @@
                 <role id="skGovernor"/>
                 <role id="rmController"/>
                 <role id="skHandler" min="1"/>
+                <role id="wkHandler" min="1"/>
             </roles>
         </group-specification>
     </structural-specification>
@@ -47,7 +48,7 @@
         </scheme>
     </functional-specification>
 
-    <normative-specification>
+<!--    <normative-specification>-->
         <!--        <properties>-->
         <!--            <property id="default_management"  value="fail" />-->
         <!--            <property id="role_compatibility"  value="prohibition" />-->
@@ -56,6 +57,6 @@
 
 <!--        <norm id="norm1"  type="obligation" role="skHandler" mission="mAssemblySkateboard" time-constraint="10 seconds"/>-->
 
-    </normative-specification>
+<!--    </normative-specification>-->
 
 </organisational-specification>

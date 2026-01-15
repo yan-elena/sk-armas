@@ -3,20 +3,40 @@ bottleneckThreshold(5).
 
 !start.
 
-+!start : true
++!start : focusing(_,skorg,_,_,_,_)
    <- .print("started.");
       makeArtifact(nb1,"ora4mas.nopl.NormativeBoard",[],AId);
       focus(AId);
       debug(inspector_gui(on));
       .print("load norms...");
       load("src/reg/sk-regulative.npl");
-      .print("add facts...");
-      addFact(play(bob,skHandler,skgroup));
-   .
 
-+order(Id)[source(customer)]
+      for (play(Ag, Role, Group)) {
+          addFact(play(Ag, Role, Group));
+          .print("add fact", play(Ag, Role, Group));
+      }
+    .
+
++!start
+   <-   .wait(1000);
+        !start.
+
+
++order(Id)
     <-  .print("received order: ", Id);
-        addFact(order(Id)).
+        addFact(order(Id));
+        .print("add fact", order(Id)).
+
+
++obligation(Ag,Norm,What,Deadline) : .my_name(Ag)
+   <-   .print("I am obliged to ",What).
+
+
++obligation(Ag,Norm,What,Deadline)
+   <-   .print(Ag, " is obliged to ", What);
+        .send(Ag, achieve, What, Deadline);
+        .
+
 
 
 +sanction(Norm,unfulfilled,gov,report(Ag))
@@ -52,8 +72,7 @@ bottleneckThreshold(5).
 
 // Logs for an update of the normative state
 
-+obligation(Ag,Norm,What,Deadline)
-   <- .print("obligation ",Ag,Norm,What,Deadline).
+
 
 +oblUnfulfilled(O) <- .print("Unfulfilled ",O).
 
