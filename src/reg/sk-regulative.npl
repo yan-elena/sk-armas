@@ -5,5 +5,5 @@ scope main {
            if unfulfilled: s1(Ag)
         .
 
-    sanction-rule s1(Ag) -> sanction(gov, report(Ag)).
+    sanction-rule s1(Ag) -> sanction(Ag, send_report).
 }

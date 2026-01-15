@@ -1,12 +1,35 @@
 mas main {
 
-    // Architecture Agent
-    agent rmHandler : architecture/rmHandler.asl {
+    // Architecture Regulation Management Agent
+    agent con : architecture/con.asl {
         ag-class: adaptation.agent.ANormativeAgentSAI("src/reg/rm-regulative.npl", "src/reg/rm-constitutive.sai")
-        //focus: warc.arc
     }
 
-    agent gov: domain/assemblyGovernor.asl
+    // Domain Regulation Management Agent
+    agent gov: domain/gov.asl
 
+
+    // Domain Application Agents
     agent customer: domain/customer.asl
+
+    agent pca: domain/pca.asl
+
+    agent apa: domain/apa.asl {
+        focus:  wsk.art
+    }
+
+     workspace wsk {
+         artifact art : WkArtifact()
+     }
+
+    organisation skorg {
+        group skgroup: skgroup {
+            responsible-for: s1
+            players: customer customer
+                     pca skHandler
+                     gov skGovernor
+                     con rmController
+        }
+        scheme s1: assemblySkSch
+    }
 }
