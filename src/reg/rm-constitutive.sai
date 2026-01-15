@@ -2,12 +2,11 @@ institution_id : inst_rma.
 
 status_functions:
 
-states: required(What, Where).
+states: required(What).
 
 
 constitutive_rules:
 
-// id: brute count-as institutional while condition.
-1: state(bottleneck, enforce) count-as required(proc([detect, execute], enforce))) while time_critical .
+1: state(bottleneck, enforce) count-as required(proc([detect, execute], enforce)) while time_critical .
 
 2: state(bottleneck, arc([ocr], fcr)) count-as required(arc([ocr, acr], sdr)) while high_load .

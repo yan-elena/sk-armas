@@ -2,7 +2,8 @@
 
 +!start
    <-   .print("started");
-        +play(bob, skHandler, skgroup). //todo org role, todo create skhandler ag
+   .
+
 
 
 
