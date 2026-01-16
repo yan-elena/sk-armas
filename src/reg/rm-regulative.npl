@@ -1,11 +1,9 @@
 scope main {
 
-// norm id: activation-condition -> modality(subject, maintenance-condition, object, deadline) .
-
 norm n1: required(proc(Proc, enforce)) & play(Ag, skGovernor, skgroup)
     -> obligation(Ag, n1, managed(Proc, enforce)[source(Ag)], `1 minute`) .
 
-norm n2: required(arc([ocr, acr], sdr)) & play(Ag, wsHandler, skgroup)
-    -> obligation(Ag, n1, managed(enforce)[source(Ag)], `1 minute`) .
+norm n2: required(arc([ocr, acr], sdr)) & play(Ag, wkHandler, skgroup)
+    -> obligation(Ag, n2, managed(enforce)[source(Ag)], `1 minute`) .
 
 }
