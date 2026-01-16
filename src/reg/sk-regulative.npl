@@ -1,7 +1,7 @@
 scope main {
 
-    norm n1: order(Id) & play(Ag, skHandler, skgroup)
-        -> obligation(Ag, n1, assembledSk(Id), `10 seconds`)
+    norm n1: order(Id, D) & play(Ag, skHandler, skgroup)
+        -> obligation(Ag, n1, assembledSk(Id), D)
            if unfulfilled: s1(Ag, Id)
         .
 
