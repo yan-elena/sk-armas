@@ -58,9 +58,17 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
 
 +sanction(n1, unfulfilled, Ag, fine(Id))
     <-    ?toSanctionCount(C1);
-          -+toSanctionCount(C1+1);
-          .print("start enforce for: ", Ag, " fine id: ", Id);
-          !!enforce(Ag, fine(Id));
+          ?bottleneckThreshold(T);
+          T2 = T / 2;
+          .my_name(Me);
+          if (C1 >= T2 & managed(enforce)[source(Src)] & Src \== Me) {
+               .print("forwarding sanction ", fine(Id), " for: ", Src);
+               .send(Src, achieve, enforce(Ag, fine(Id)));
+          } else {
+              -+toSanctionCount(C1+1);
+              .print("start enforce for: ", Ag, " fine id: ", Id);
+              !!enforce(Ag, fine(Id));
+          }
           .
 
 +!enforce(Ag, fine(Id))
