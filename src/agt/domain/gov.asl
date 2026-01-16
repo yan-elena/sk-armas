@@ -27,7 +27,7 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
         !start.
 
 
-+nticks(T)
++nticks(T) : focusing(_,_,"ora4mas.nopl.NormativeBoard",_,_,_)
     <-  .print("tick: ", T);
         addFact(nticks(T));
         .
