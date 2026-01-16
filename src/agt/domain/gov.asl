@@ -97,6 +97,12 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
         .print("sanction executed: ", fine(Amount));
         .
 
+// Plan to adapt the regulation process
++!managed(ProcNew, enforce) ? proc(ProcOld, enforce)
+    <-   .print("ADAPTING THE ENFORCE PROCESS FROM ", ProcOld, " TO ", ProcNew, "...");
+         -+proc(ProcNew, enforce);
+         .print("PROCESS ADAPTATION DONE ");
+         .
 
 +toSanctionCount(C) : not bottleneck & bottleneckThreshold(T) & C>=T & .my_name(Me)
     <-  +bottleneck;

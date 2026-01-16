@@ -3,12 +3,12 @@
 // Logs for an update of the normative state
 
 +active(obligation(Me, M, O,D)) : .my_name(Me)
-    <-  .print("obliged to achieve: ", O);
+    <-  .print("I am obliged to achieve: ", O);
         .
 
 +active(obligation(Ag, M, O,D))
     <-  .print(Ag, " is obliged to achieve: ", O);
-        .send(Ag, tell, obligation(Ag, M, O,D));
+        .send(Ag, achieve, O);
         .print("sent obligation to ", Ag);
         .
 
