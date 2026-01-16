@@ -9,7 +9,7 @@
 !sim_high_load.
 
 /* Plans */
-+!start : focusing(_,skorg,_,_,_,_)
++!start : formationStatus(ok)
     <-  .wait(2000);
         .print("started producing orders.");
         !init_clock;

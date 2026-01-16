@@ -3,7 +3,7 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
 
 !start.
 
-+!start : focusing(_,skorg,_,_,_,_)
++!start : formationStatus(ok)
    <-   .print("started.");
         makeArtifact(nb1,"ora4mas.nopl.NormativeBoard",[],AId);
         focus(AId);
@@ -98,9 +98,12 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
         .
 
 // Plan to adapt the regulation process
-+!managed(ProcNew, enforce) ? proc(ProcOld, enforce)
++!managed(ProcNew, enforce) : proc(ProcOld, enforce)
     <-   .print("ADAPTING THE ENFORCE PROCESS FROM ", ProcOld, " TO ", ProcNew, "...");
          -+proc(ProcNew, enforce);
+         ?play(Ag, rmController, skgroup);
+         .send(Ag, tell, proc(ProcNew, enforce));
+         .send(Ag, tell, managed(ProcNew, enforce));
          .print("PROCESS ADAPTATION DONE ");
          .
 
