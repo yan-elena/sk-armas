@@ -57,11 +57,14 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
 
 
 +sanction(n1, unfulfilled, Ag, fine(Id))
-    <-   .print("execute sanction: send fine to ", Ag);
-          ?toSanctionCount(C1);
+    <-    ?toSanctionCount(C1);
           -+toSanctionCount(C1+1);
+          .print("start enforce for: ", Ag, " fine id: ", Id);
+          !!enforce(Ag, fine(Id));
+          .
 
-          ?proc(EnfProc, enforce);
++!enforce(Ag, fine(Id))
+    <-    ?proc(EnfProc, enforce);
           if (.member(evaluate,EnfProc)) {
             .print("evaluate sanction for ", Ag);
             !evaluateSanction(Ag, fine(Id));
@@ -71,8 +74,7 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
             .print("execute sanction for ", Ag);
             !executeSanction(Ag, fine(Id));
           }
-          .
-
+         .
 
 +!evaluateSanction(Ag, S)
    <-   .print("start evaluating sanction: ", S);
