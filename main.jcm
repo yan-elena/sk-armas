@@ -6,7 +6,9 @@ mas main {
     }
 
     // Domain Regulation Management Agent
-    agent gov: domain/gov.asl
+    agent gov: domain/gov.asl {
+        beliefs: bottleneckThreshold(5)
+    }
 
     // Domain Application Agents
     agent customer: domain/customer.asl

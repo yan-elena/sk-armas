@@ -1,5 +1,4 @@
 toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforce capability
-bottleneckThreshold(5).
 
 !start.
 
@@ -34,8 +33,9 @@ bottleneckThreshold(5).
         .
 
 
-+obligation(Ag,Norm,What,Deadline) : .my_name(Ag)
-   <-   .print("I am obliged to ",What).
++obligation(Ag,Norm,send(Ag, fine),Deadline) : .my_name(Ag)
+   <-   .print("I am obliged to ",send(Ag, fine));
+        .
 
 
 +obligation(Ag,Norm,What,Deadline)
@@ -45,25 +45,24 @@ bottleneckThreshold(5).
 
 
 
-+sanction(Norm,unfulfilled,gov,report(Ag))
-   <-   .print("sanctioning.. report unfulfillment of ", Norm);
-        ?toSanctionCount(C1);
-        -+toSanctionCount(C1+1);
-        !!updateReport(Ag);
-        .print("sanctioning.. report unfulfillment of ", Norm, " done");
-        .
++sanction(n1, unfulfilled, Ag, fine(10))
+    <-   .print("execute sanction: send fine to ", Ag);
+          ?toSanctionCount(C1);
+          -+toSanctionCount(C1+1);
+          !!executeSanction(Ag, fine(10));
+          .
 
-+!updateReport(Ag) : report(unfulfilled, Ag, X)
-   <-   .wait(3000);
-        -+report(unfulfilled, Ag, X+1);
+
++!executeSanction(Ag, S)
+   <-   .print("start executing sanction: ", S);
+        .wait(2000);
+        .send(Ag, tell, fine(Amount));
+        .print("sanction executed");
         ?toSanctionCount(C2);
         -+toSanctionCount(C2-1);
         .
 
-+!updateReport(Ag)
-   <-   .wait(3000);
-        +report(unfulfilled, Ag, 1);
-        .
+
 
 +toSanctionCount(C) : not bottleneck & bottleneckThreshold(T) & C>=T & .my_name(Me)
     <-  +bottleneck;
