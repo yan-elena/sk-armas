@@ -9,10 +9,13 @@ mas main {
     // Domain Regulation Management Agent
     agent gov: domain/gov.asl {
         beliefs: bottleneckThreshold(5), proc([evaluate, execute], enforce), arc([ocr], fcr)
+        focus: clock
     }
 
     // Domain Application Agents
-    agent customer: domain/customer.asl
+    agent customer: domain/customer.asl {
+        focus: wsk.clock
+    }
 
     agent pca: domain/pca.asl
 
@@ -22,6 +25,7 @@ mas main {
 
      workspace wsk {
          artifact art : WkArtifact()
+         artifact clock : cartago.tools.Clock()
      }
 
     organisation skorg {

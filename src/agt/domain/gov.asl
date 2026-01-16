@@ -27,10 +27,15 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
         !start.
 
 
-+order(Id)
-    <-  .print("received order: ", Id);
-        addFact(order(Id));
-        .print("add fact", order(Id)).
++nticks(T)
+    <-  .print("tick: ", T);
+        addFact(nticks(T));
+        .
+
++order(Id, D)
+    <-  .print("received order: ", Id, "D=", D);
+        addFact(order(Id, D));
+        .print("add fact", order(Id, D)).
 
 
 +assembledSk(Id)
@@ -94,8 +99,8 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
 +toSanctionCount(C) : not bottleneck & bottleneckThreshold(T) & C>=T & .my_name(Me)
     <-  +bottleneck;
         .print("BOTTLENECK!!!");
-        ?play(Ag, rmHandler, skgroup);
-        .send(rmHandler, tell, bottleneck(enforce, Me));
+        ?play(Ag, rmController, skgroup);
+        .send(Ag, tell, bottleneck);
         .
 
 +toSanctionCount(C) : bottleneck & bottleneckThreshold(T) & C<T
