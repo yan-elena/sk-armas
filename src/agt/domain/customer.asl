@@ -30,29 +30,29 @@
    <-   -time_critical;
         .broadcast(untell, time_critical);
         .print("stop time critical!");
-        !sim_time_critical.
+        !!sim_time_critical.
 
 +!sim_time_critical
-   <-   .random(R);
-        .wait(R * 15000);
-        .print("time critical!");
+   <-   .print("time critical!");
         +time_critical;
         .broadcast(tell, time_critical);
-        !sim_time_critical.
+        .random(R);
+        .wait(R * 20000);
+        !!sim_time_critical.
 
 +!sim_high_load : high_load
    <-   -high_load;
         .broadcast(untell, high_load);
         .print("stop high load!");
-        !sim_high_load.
+        !!sim_high_load.
 
 +!sim_high_load
-   <-   .random(R);
-        .wait(R * 15000);
-        .print("high load!");
+   <-   .print("high load!");
         +high_load;
         .broadcast(tell, high_load);
-        !sim_high_load.
+        .random(R);
+        .wait(R * 20000);
+        !!sim_high_load.
 
 +!new_order(ID)
     <-  .print("new order: n. ", ID);
