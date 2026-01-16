@@ -2,12 +2,13 @@ mas main {
 
     // Architecture Regulation Management Agent
     agent ca : architecture/ca.asl {
+        beliefs: proc([evaluate, execute], enforce), arc([ocr], fcr)
         ag-class: adaptation.agent.ANormativeAgentSAI("src/reg/rm-regulative.npl", "src/reg/rm-constitutive.sai")
     }
 
     // Domain Regulation Management Agent
     agent gov: domain/gov.asl {
-        beliefs: bottleneckThreshold(5)
+        beliefs: bottleneckThreshold(5), proc([evaluate, execute], enforce), arc([ocr], fcr)
     }
 
     // Domain Application Agents

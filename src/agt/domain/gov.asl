@@ -1,19 +1,25 @@
 toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforce capability
 
+
 !start.
 
 +!start : focusing(_,skorg,_,_,_,_)
-   <- .print("started.");
-      makeArtifact(nb1,"ora4mas.nopl.NormativeBoard",[],AId);
-      focus(AId);
-      debug(inspector_gui(on));
-      .print("load norms...");
-      load("src/reg/sk-regulative.npl");
+   <-   .print("started.");
+        makeArtifact(nb1,"ora4mas.nopl.NormativeBoard",[],AId);
+        focus(AId);
+        debug(inspector_gui(on));
+        .print("load norms...");
+        load("src/reg/sk-regulative.npl");
 
-      for (play(Ag, Role, Group)) {
-          addFact(play(Ag, Role, Group));
-          .print("add fact", play(Ag, Role, Group));
-      }
+        for (play(Ag, Role, Group)) {
+            addFact(play(Ag, Role, Group));
+            .print("add fact", play(Ag, Role, Group));
+        }
+
+        for (play(Ag, skHandler, skgroup)) {
+            +sanctionHistory(Ag, 0);
+            +evaluatedSanction(Ag, 0);
+        }
     .
 
 +!start
@@ -45,28 +51,50 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
 
 
 
-+sanction(n1, unfulfilled, Ag, fine(10))
++sanction(n1, unfulfilled, Ag, fine(Id))
     <-   .print("execute sanction: send fine to ", Ag);
           ?toSanctionCount(C1);
           -+toSanctionCount(C1+1);
-          !!executeSanction(Ag, fine(10));
+
+          ?proc(EnfProc, enforce);
+          if (.member(evaluate,EnfProc)) {
+            .print("evaluate sanction for ", Ag);
+            !evaluateSanction(Ag, fine(Id));
+          }
+
+          if (.member(execute,EnfProc)) {
+            .print("execute sanction for ", Ag);
+            !executeSanction(Ag, fine(Id));
+          }
           .
 
 
-+!executeSanction(Ag, S)
-   <-   .print("start executing sanction: ", S);
++!evaluateSanction(Ag, S)
+   <-   .print("start evaluating sanction: ", S);
+         ?sanctionHistory(Ag, Count);
         .wait(2000);
-        .send(Ag, tell, fine(Amount));
-        .print("sanction executed");
-        ?toSanctionCount(C2);
-        -+toSanctionCount(C2-1);
+        Amount = Count * 10;
+        -+evaluatedSanction(Ag, Amount);
+        .print("sanction evaluated for Ag: ", Ag, " fine amount: ", Amount);
         .
 
+
++!executeSanction(Ag, Fine) : evaluatedSanction(Ag, Amount)
+   <-   .print("start executing sanction: ", Fine);
+        .wait(2000);
+        ?sanctionHistory(Ag, Count);
+        -+sanctionHistory(Ag, Count+1);
+        ?toSanctionCount(C2);
+        -+toSanctionCount(C2-1);
+        .send(Ag, tell, fine(Amount));
+        .print("sanction executed: ", fine(Amount));
+        .
 
 
 +toSanctionCount(C) : not bottleneck & bottleneckThreshold(T) & C>=T & .my_name(Me)
     <-  +bottleneck;
         .print("BOTTLENECK!!!");
+        ?play(Ag, rmHandler, skgroup);
         .send(rmHandler, tell, bottleneck(enforce, Me));
         .
 

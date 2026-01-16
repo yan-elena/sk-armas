@@ -1,9 +1,9 @@
 scope main {
 
     norm n1: order(Id) & play(Ag, skHandler, skgroup)
-        -> obligation(Ag, n1, assembledSk(Id), `20 seconds`)
-           if unfulfilled: s1(Ag)
+        -> obligation(Ag, n1, assembledSk(Id), `10 seconds`)
+           if unfulfilled: s1(Ag, Id)
         .
 
-    sanction-rule s1(Ag) -> sanction(Ag, send_report).
+    sanction-rule s1(Ag, Id) -> sanction(Ag, fine(Id)).
 }
