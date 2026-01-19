@@ -63,17 +63,24 @@ installing trunks, assembling wheels, and torquing trunks, respectively.
 
 ![The SkateBoard Assembly Line](img/sk-line.png)
 
+In this project we aim to illustrate how to adapt at runtime the regulation process (i.e., order of execution of the 
+regulation sub-capabilities of a regulation capability) and the regulation architecture (e.g., agent- and organization-centric, 
+centralized and decentralized) of the regulation management. 
+The adaptation of these aspects are illustrated in the following figure:
+
+![Adaptation of the Skateboard Assembly Line](img/sk-adapt.png)
+
 ### Regulation Management System
 
-The MAS entities `ENT={{customer, pca, paa, gov, ca}, {wsArt, regBoard}}` are initially structured in an organization, where
+The MAS entities `ENT={{customer, pca, apa, gov, ca}, {wsArt, regBoard}}` are initially structured in an organization, where
 - `customer` is the customer agent plating the role of `customer` that requests the skateboard orders,
 - `pca` is the product-centric agent playing the role of `skHandler` that handles the skateboards,
-- `paa` is the process-centric agent playing the role of `wkHandler` using the artifact `wsArt` to operate in the different workstations,
+- `apa` is the process-centric agent playing the role of `wkHandler` using the artifact `wsArt` to operate in the different workstations,
 - `gov` is the governor agent playing the role of `skGovernor` using the artifact `regBoard` to govern the `skHandler` agents, and
 - `ca` is the controller agent playing the role of `rmController` to govern `skGovernor` and the other agents to deploy 
 the regulation process or regulation architecture.
 
-Entities `customer`, ```pca`, `paa`, `wsArt` participate in the domain application process.
+Entities `customer`, `pca`, `apa`, `wsArt` participate in the domain application process.
 
 The regulation management system `RMS = {rm^d, rm^ap}` structured as:
 
@@ -133,18 +140,125 @@ constitutive_rules:
 2: bottleneck count-as required(arc([ocr, acr], sdr)) while high_load & arc([ocr], fcr).
 ```
 
-says that if the system is in a bottleneck state, and the situation is time_critical, and the current enforce process is proc([evaluate, execute], enforce), then this counts as the institutional fact required(proc([execute], enforce)). In other words, under time‑critical bottlenecks, the system should require adapting the enforce capability to a simplified process that only executes.
+The constitutive norm `1` specifies that if the system is in a `bottleneck` state, and the condition is `time_critical`, 
+and the current enforce process is `proc([evaluate, execute], enforce)`, then this counts as the institutional fact 
+`required(proc([execute], enforce))`. 
 
-The second rule says that if there is a bottleneck under high_load and the current architecture is organization‑centric and fully centralized (arc([ocr], fcr)), then this counts as required(arc([ocr, acr], sdr)). That is, in high‑load bottlenecks, the system should require adapting the regulation architecture to a hybrid organization‑ and agent‑centric, semi‑decentralized architecture (arc([ocr, acr], sdr)).
+The constitutive norm `2` specifies that if the system is in a `bottleneck` state, and the condition `high_load`, and 
+the current architecture is organization‑centric and fully centralized (`arc([ocr], fcr)`), then this counts as 
+`required(arc([ocr, acr], sdr))`. 
 
+The regulative norms for representing the realization to adapt the regulation process and regulation architecture are:
+
+```
+scope main {
+
+norm n1: required(proc(Proc, enforce)) & play(Ag, skGovernor, skgroup)
+    -> obligation(Ag, n1, managed(Proc, enforce)[source(Ag)], `1 minute`) .
+
+norm n2: required(arc([ocr, acr], sdr)) & play(Ag, wkHandler, skgroup)
+    -> obligation(Ag, n2, managed(enforce)[source(Ag)], `1 minute`) .
+
+}
+```
+The regulative norm `n1` specifies that whenever a specific regulation process `Proc` for the `enforce` capability is 
+required (`required(proc(Proc, enforce))`), an agent playing the role `skGovernor` (`play(Ag, skGovernor, skgroup)`) is 
+obliged to realize and manage that process by achieving `managed(Proc, enforce)[source(Ag)]` within `1 minute`.
+
+The regulative norm `n2` specifies that whenever a specific regulation architecture combining organization- and agent-centric 
+regulation with a semi-decentralized regulation architecture is required (`required(arc([ocr, acr], sdr))`), an agent 
+playing the role `wkHandler` (`play(Ag, wkHandler, skgroup)`) is obliged to manage the `enforce` capability by
+achieving `managed(enforce)[source(Ag)]` within `1 minute`.
+
+In the following we illustrate the facts that are created at runtime by the engines and entities reacting and acting in 
+response on these facts.
+
+**Deployment of the Regulation Process**
+
+![The flow of adapting the regulation process](img/flow-proc.png)
+
+For the regulation process, when the regulative norm `n1` is activated by the `required(proc([detect, execute], enforce))`
+institutional fact, the agent `gov` is committed to achieve this obligation (`committed(obligation(gov, n1, managed([execute], enforce)[source(gov)])))`),
+and when it fulfills, the fact `managed([executed], enforce)` is produced and communicated to `ra` agent. The obligation
+is thus fulfilled (`fulfilled(obligation(gov, n1, managed([execute], enforce)[source(gov)])))`) and the deployment of the
+new regulation process is done.
+
+The agent `gov` is able to interpret and act in response to the obligation to achieve `managed([execute], enforce)[source(gov)]`.
+The plan that enables the fulfillment of this state of affairs is simply to adapt its belief about the regulation process 
+`proc(ProcNew, enforce)` and notify to `ca` agent its fulfillment.
+
+```
+// Plan to deploy the regulation process
++!managed(ProcNew, enforce) : proc(ProcOld, enforce)
+    <-   .print("ADAPTING THE ENFORCE PROCESS FROM ", ProcOld, " TO ", ProcNew, "...");
+         -+proc(ProcNew, enforce);
+         ?play(Ag, rmController, skgroup);
+         .send(Ag, tell, proc(ProcNew, enforce));
+         .send(Ag, tell, managed(ProcNew, enforce));
+         .print("PROCESS ADAPTATION DONE ");
+         .
+```
+
+The belief `proc(ProcNew, enforce)` is then used in the plan of the enforce capability to activate and deactivate the 
+the regulation subcapabilities:
+
+```
++!enforce(Ag, fine(Id))
+    <-    ?proc(EnfProc, enforce);
+          if (.member(evaluate,EnfProc)) {
+            .print("evaluate sanction for ", Ag);
+            !evaluateSanction(Ag, fine(Id));
+          }
+
+          if (.member(execute,EnfProc)) {
+            .print("execute sanction for ", Ag);
+            !executeSanction(Ag, fine(Id));
+          }
+         .
+```
+(Note that for simplicity and illustration purpose, we assume that the subcapabilities assumes alsways the standard order: 
+evaluate and execute).
+
+**Deployment of the Regulation Architecture**
+
+![The flow of adapting the regulation architecture](img/flow-arc.png)
+
+For the regulation architecture, when the regulative norm `n2` is activated by the `required(arc([ocr, acr], sdr))`
+institutional fact, the agent `apa` is committed to achieve this obligation (`committed(obligation(apa, n1, managed([execute], enforce)[source(apa)])))`),
+and when it fulfills, the fact `managed(enforce)` is produced and communicated to `ra` agent. The obligation
+is thus fulfilled (`fulfilled(obligation(apa, n2, managed(enforce)[source(apa)])))`) and the deployment of the
+new regulation architecture is done.
+
+The agent `apa` is able to interpret and act in response to the obligation to achieve `managed(enforce)`.
+The plan that enables the fulfillment of this state of affairs is simply to add in its plan library, plans to manage the
+enforce capability by the internal action `.add_plan` and notify to `ca` agent its fulfillment.
+
+```
+// Plan to deploy the regulation architecture
++!managed(enforce)
+    <-  .print("I am holding the enforce capability...");
+        .add_plan("+!enforce(Ag, fine(Id)) <- ?proc(EnfProc, enforce); if (.member(evaluate,EnfProc)) { .print(\"evaluate sanction for \", Ag); !evaluateSanction(Ag, fine(Id)); } if (.member(execute,EnfProc)) { .print(\"execute sanction for \", Ag); !executeSanction(Ag, fine(Id)); }.");
+        .add_plan("+!evaluateSanction(Ag, S) <-   .print(\"start evaluating sanction: \", S); ?sanctionHistory(Ag, Count); .wait(2000); Amount = Count * 10;  -+evaluatedSanction(Ag, Amount); .print(\"sanction evaluated for Ag: \", Ag, \" fine amount: \", Amount);. ");
+        .add_plan("+!executeSanction(Ag, Fine) : evaluatedSanction(Ag, Amount) <-   .print(\"start executing sanction: \", Fine); .wait(2000); ?sanctionHistory(Ag, Count); -+sanctionHistory(Ag, Count+1); ?toSanctionCount(C2); -+toSanctionCount(C2-1); .send(Ag, tell, fine(Amount)); .print(\"sanction executed: \", fine(Amount)); .");
+        +toSanctionCount(0);
+        for (play(Ag, skHandler, skgroup)) {
+            +sanctionHistory(Ag, 0);
+            +evaluatedSanction(Ag, 0);
+        }
+        +managed(enforce);
+        +proc([evaluate, execute], enforce);
+        .print("enforce plans added");
+        .send(ca, tell, managed(enforce)).
+         .
+```
 
 ## Project Structure
 
 - [`main.jcm`](main.jcm): JaCaMo configuration for agents, workspaces, and organization.
-- [`src/agt/`](src/agt/): Agent source files.
-- [`src/env/`](src/env/): Artifact implementations, e.g., [`ArcArtifact`](src/env/ArcArtifact.java), [`WkArtifact`](src/env/WkArtifact.java).
+- [`src/agt/`](src/agt/): Agents source files.
+- [`src/env/`](src/env/): Artifact source files.
 - [`src/reg/`](src/reg/): Regulation files (regulative norm in NPL and constitutive norm in SAI).
-- [`src/org/skorg.xml`](src/org/skorg.xml): Domain organizational specification.
+- [`src/org/skorg.xml`](src/org/skorg.xml): Organization specification.
 
 ## Running the Project
 
