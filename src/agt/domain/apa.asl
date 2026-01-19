@@ -13,6 +13,7 @@
         .
 
 
+// Plan to deploy the regulation architecture
 +!managed(enforce)
     <-  .print("I am holding the enforce capability...");
         .add_plan("+!enforce(Ag, fine(Id)) <- ?proc(EnfProc, enforce); if (.member(evaluate,EnfProc)) { .print(\"evaluate sanction for \", Ag); !evaluateSanction(Ag, fine(Id)); } if (.member(execute,EnfProc)) { .print(\"execute sanction for \", Ag); !executeSanction(Ag, fine(Id)); }.");
