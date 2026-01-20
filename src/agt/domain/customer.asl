@@ -5,7 +5,7 @@
 /* Initial goals */
 
 !start.
-!sim_time_critical.
+!sim_tme_critical.
 !sim_high_load.
 
 /* Plans */
@@ -26,30 +26,30 @@
     start; //start the clock
 .
 
-+!sim_time_critical : time_critical
-   <-   -time_critical;
-        .broadcast(untell, time_critical);
++!sim_tme_critical : timeCritical
+   <-   -timeCritical;
+        .broadcast(untell, timeCritical);
         .print("stop time critical!");
-        !!sim_time_critical.
+        !!sim_tme_critical.
 
-+!sim_time_critical
++!sim_tme_critical
    <-   .print("time critical!");
-        +time_critical;
-        .broadcast(tell, time_critical);
+        +timeCritical;
+        .broadcast(tell, timeCritical);
         .random(R);
         .wait(R * 20000);
-        !!sim_time_critical.
+        !!sim_tme_critical.
 
-+!sim_high_load : high_load
-   <-   -high_load;
-        .broadcast(untell, high_load);
++!sim_high_load : highLoad
+   <-   -highLoad;
+        .broadcast(untell, highLoad);
         .print("stop high load!");
         !!sim_high_load.
 
 +!sim_high_load
    <-   .print("high load!");
-        +high_load;
-        .broadcast(tell, high_load);
+        +highLoad;
+        .broadcast(tell, highLoad);
         .random(R);
         .wait(R * 20000);
         !!sim_high_load.
@@ -59,7 +59,7 @@
 
         ?play(Gov, skGovernor, skgroup);
         ?nticks(Time);
-        if (time_critical) {
+        if (timeCritical) {
             Deadline = Time + 2000;
             .send(Gov, tell, order(ID, nticks(Deadline)));
         } else {
@@ -67,7 +67,7 @@
             .send(Gov, tell, order(ID, nticks(Deadline)));
         }
 
-        if (high_load) {
+        if (highLoad) {
             .wait(1000);
         } else {
             .wait(3000);
