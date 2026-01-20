@@ -17,10 +17,13 @@ mas main {
         focus: wsk.clock
     }
 
-    agent pca: domain/pca.asl
+    agent pca: domain/pca.asl {
+        instances: 5
+    }
 
     agent apa: domain/apa.asl {
         focus: wsk.art
+        instances: 5
     }
 
      workspace wsk {

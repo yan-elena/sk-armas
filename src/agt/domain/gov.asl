@@ -1,6 +1,5 @@
 toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforce capability
 
-
 !start.
 
 +!start : formationStatus(ok)
@@ -10,21 +9,36 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
         debug(inspector_gui(on));
         .print("load norms...");
         load("src/reg/sk-regulative.npl");
-
-        for (play(Ag, Role, Group)) {
-            addFact(play(Ag, Role, Group));
-            .print("add fact", play(Ag, Role, Group));
-        }
-
-        for (play(Ag, skHandler, skgroup)) {
-            +sanctionHistory(Ag, 0);
-            +evaluatedSanction(Ag, 0);
-        }
-    .
+        .
 
 +!start
    <-   .wait(1000);
         !start.
+
+
++play(Ag, skHandler, skgroup)[artifact_name(skgroup)]
+    <-  if (focusing(_,_,"ora4mas.nopl.NormativeBoard",_,_,_)) {
+            addFact(play(Ag, skHandler, skgroup));
+            .print("initialize sanction evaluation");
+            +sanctionHistory(Ag, 0);
+            +evaluatedSanction(Ag, 0);
+        }  else {
+            .wait(focusing(_,_,"ora4mas.nopl.NormativeBoard",_,_,_));
+            addFact(play(Ag, skHandler, skgroup));
+            +sanctionHistory(Ag, 0);
+            +evaluatedSanction(Ag, 0);
+            .print("initialize sanction evaluation ", sanctionHistory(Ag, 0), "  ", evaluatedSanction(Ag, 0));
+        }
+        .
+
++play(Ag, Role, Group)[artifact_name(Group)]
+    <-  if (focusing(_,_,"ora4mas.nopl.NormativeBoard",_,_,_)) {
+            addFact(play(Ag, Role, Group));
+        }  else {
+            .wait(focusing(_,_,"ora4mas.nopl.NormativeBoard",_,_,_));
+            addFact(play(Ag, Role, Group));
+        }
+        .
 
 
 +nticks(T) : focusing(_,_,"ora4mas.nopl.NormativeBoard",_,_,_)
@@ -53,8 +67,6 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
    <-   .print(Ag, " is obliged to ", What);
         .send(Ag, achieve, What, Deadline);
         .
-
-
 
 +sanction(n1, unfulfilled, Ag, fine(Id))
     <-    ?toSanctionCount(C1);
@@ -94,7 +106,7 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
         .
 
 
-+!executeSanction(Ag, Fine) : evaluatedSanction(Ag, Amount)
++!executeSanction(Ag, fine(Id)) : evaluatedSanction(Ag, Amount)
    <-   .print("start executing sanction: ", Fine);
         .wait(2000);
         ?sanctionHistory(Ag, Count);
@@ -128,8 +140,6 @@ toSanctionCount(0).    // for measuring the bottleneck of the sanctioning enforc
         .
 
 // Logs for an update of the normative state
-
-
 
 +oblUnfulfilled(O) <- .print("Unfulfilled ",O).
 
