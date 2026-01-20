@@ -1,11 +1,13 @@
-# Skateboard Case Study
+# Skateboard Assembly Line Case Study
 
-This project implements a simplified regulated Multi-Agent System (MAS) for managing a skateboard assembly line, showing 
-how agents can adapt the regulation process and architecture.
+This project implements a simplified regulated Multi-Agent System (MAS) for managing a skateboard assembly line.
 
 The MAS is implemented using the [JaCaMo](https://jacamo-lang.github.io/) framework, integrating the Situated Artificial 
 Institutions ([SAI](https://github.com/artificial-institutions/sai)) and Normative Programming Language extended with 
 Sanctions ([NPL(s)](https://github.com/moise-lang/npl)) normative engines for the regulation management.
+
+Here, we propose a normative model that enables adapting the regulation management of MAS (i.e., regulation process and 
+regulation architecture) at runtime in response to contextual, functional, or non-functional requirements.
 
 **SAI and NPL(s) informal syntax**
 
@@ -89,7 +91,7 @@ The regulation management system `RMS = {rm^d, rm^ap}` structured as:
   architecture of `rm^d`.
 
 
-### Domain Regulation Management
+### Domain Regulation Management Element
 
 Domain regulations governing the Skateboard Assembly Line are specified in the file `reg/sk-regulative.npl`. 
 
@@ -117,9 +119,9 @@ of fine to be sanctioned and then **executes** the sanction by sending to the `s
 
 Thus, the `gov` agent holds the capability **enforce** that is composed by the sub-capabilities: **evaluate** and **execute**.
 
-### Process and Architecture Regulation Management
+### Process and Architecture Regulation Management Elements
 
-The process and architecture regulation managements use a set of regulations representation specified in the files 
+The process and architecture regulation management elements use a set of regulations representation specified in the files 
 `reg/rm-constitutive.sai` for constitutive norms and `reg/rm-regulative.npl` for the regulative norms. 
 These regulations are managed by the controller agent `ca` that plays the role of `rmController`
 
@@ -135,16 +137,16 @@ states: required(What).
 
 constitutive_rules:
 
-1: bottleneck count-as required(proc([execute], enforce)) while time_critical & proc([evaluate, execute], enforce).
+1: bottleneck count-as required(proc([execute], enforce)) while timeCritical & proc([evaluate, execute], enforce).
 
-2: bottleneck count-as required(arc([ocr, acr], sdr)) while high_load & arc([ocr], fcr).
+2: bottleneck count-as required(arc([ocr, acr], sdr)) while highLoad & arc([ocr], fcr).
 ```
 
-The constitutive norm `1` specifies that if the system is in a `bottleneck` state, and the condition is `time_critical`, 
+The constitutive norm `1` specifies that if the system is in a `bottleneck` state, and the condition is `timeCritical`, 
 and the current enforce process is `proc([evaluate, execute], enforce)`, then this counts as the institutional fact 
 `required(proc([execute], enforce))`. 
 
-The constitutive norm `2` specifies that if the system is in a `bottleneck` state, and the condition `high_load`, and 
+The constitutive norm `2` specifies that if the system is in a `bottleneck` state, and the condition `highLoad`, and 
 the current architecture is organization‑centric and fully centralized (`arc([ocr], fcr)`), then this counts as 
 `required(arc([ocr, acr], sdr))`. 
 
@@ -216,7 +218,7 @@ the regulation subcapabilities:
           }
          .
 ```
-(Note that for simplicity and illustration purpose, we assume that the subcapabilities assumes alsways the standard order: 
+(Note that for simplicity and illustration purpose, we assume that the subcapabilities assumes always the standard order: 
 evaluate and execute).
 
 **Deployment of the Regulation Architecture**
@@ -255,9 +257,9 @@ enforce capability by the internal action `.add_plan` and notify to `ca` agent i
 ## Project Structure
 
 - [`main.jcm`](main.jcm): JaCaMo configuration for agents, workspaces, and organization.
-- [`src/agt/`](src/agt/): Agents source files.
-- [`src/env/`](src/env/): Artifact source files.
-- [`src/reg/`](src/reg/): Regulation files (regulative norm in NPL and constitutive norm in SAI).
+- [`src/agt/`](src/agt/): Agents source code.
+- [`src/env/`](src/env/): Artifact source code.
+- [`src/reg/`](src/reg/): Regulations representation source code.
 - [`src/org/skorg.xml`](src/org/skorg.xml): Organization specification.
 
 ## Running the Project
